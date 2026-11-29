@@ -2,10 +2,10 @@ import { lerToken, limparSessao } from "@/api/sessaoStorage";
 import { create, isAxiosError } from "axios";
 
 const apiClient = create({
-    baseURL: "https://loja-api-wheat.vercel.app",
+    baseURL: "https://api-loja-202z.onrender.com/", // Marvin
+    // baseURL: "https://aou-lojalatualizado.onrender.com", // Vini
     headers: {
         "Content-Type": "application/json",
-        "x-api-key": process.env.EXPO_PUBLIC_API_KEY,
     },
 });
 
