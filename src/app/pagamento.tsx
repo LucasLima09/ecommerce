@@ -21,11 +21,9 @@ export default function PagamentoScreen() {
     const [selecionada, setSelecionada] = useState<FormaPagamentoId | null>(null);
     const [loading, setLoading] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
-    // why: incrementar dispara uma nova busca pelo botão "Tentar novamente"
     const [tentativa, setTentativa] = useState(0);
 
     useEffect(() => {
-        // hazard: sem essa flag, a resposta chega depois da tela fechar e chama setState em tela desmontada.
         let ativo = true;
         async function carregar() {
             setLoading(true);
@@ -51,10 +49,8 @@ export default function PagamentoScreen() {
         if (!selecionada) return;
         try {
             const compra = await finalizar(selecionada);
-            // why: replace tira o pagamento da pilha, então voltar da confirmação não reabre a compra já feita.
             router.replace({ pathname: "/pedido/[id]", params: { id: compra.id.toString() } });
         } catch (e) {
-            // why: a API explica o motivo da recusa (ex.: carrinho vazio, estoque insuficiente).
             Alert.alert("Pagamento", (e as Error).message);
         }
     }
@@ -94,7 +90,6 @@ export default function PagamentoScreen() {
                 total={carrinho?.total ?? 0}
                 quantidadeItens={carrinho?.quantidadeTotal}
                 tituloBotao="Confirmar pedido"
-                // invariant: não é possível finalizar sem uma forma de pagamento escolhida.
                 desabilitado={!selecionada}
                 loading={atualizando}
                 onConfirmar={confirmarPedido}

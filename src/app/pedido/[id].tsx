@@ -18,11 +18,9 @@ export default function PedidoScreen() {
     const { id } = useLocalSearchParams<{ id: string }>();
     const [compra, setCompra] = useState<Compra | null>(null);
     const [erro, setErro] = useState<string | null>(null);
-    // why: incrementar dispara uma nova busca pelo botão "Tentar novamente"
     const [tentativa, setTentativa] = useState(0);
 
     useEffect(() => {
-        // hazard: sem essa flag, a resposta chega depois da tela fechar e chama setState em tela desmontada.
         let ativo = true;
         async function carregar() {
             setErro(null);
@@ -39,7 +37,6 @@ export default function PedidoScreen() {
         };
     }, [id, tentativa]);
 
-    // why: a compra já esvaziou o carrinho; voltar para pagamento ou carrinho não faz sentido, então volta para a Home.
     const voltarParaLoja = () => router.dismissTo("/");
 
     return (

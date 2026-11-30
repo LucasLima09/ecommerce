@@ -8,16 +8,13 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 
 type ProdutoCardProps = {
     produto: Produto;
-    // why: o produto só traz o id da categoria ("eletronicos"); o nome legível vem da lista de categorias da API.
     nomeCategoria?: string;
-    // invariant: resolve true quando o produto entrou no carrinho; o card só mostra a confirmação nesse caso.
     onAddToCart?: (produto: Produto) => Promise<boolean>;
     onPress?: (produto: Produto) => void;
 };
 
 type EstadoBotao = "parado" | "adicionando" | "adicionado";
 
-// why: tempo suficiente para o usuário perceber a confirmação sem travar novos cliques por muito tempo.
 const DURACAO_CONFIRMACAO = 1600;
 
 export default function ProdutoCard({ produto, nomeCategoria, onAddToCart, onPress }: ProdutoCardProps) {
@@ -41,7 +38,6 @@ export default function ProdutoCard({ produto, nomeCategoria, onAddToCart, onPre
 
     return (
         <View style={styles.card}>
-            {/* hazard: no navegador o Pressable vira <button>; envolver o botão de adicionar geraria <button> dentro de <button>. */}
             <Pressable
                 style={({ pressed }) => pressed && styles.cardPressed}
                 onPress={() => onPress?.(produto)}
@@ -89,7 +85,6 @@ export default function ProdutoCard({ produto, nomeCategoria, onAddToCart, onPre
                         pressed && !bloqueado && styles.buttonPressed,
                     ]}
                     onPress={adicionar}
-                    // why: o círculo tem 40; o hitSlop leva a área de toque acima dos 44 recomendados.
                     hitSlop={4}
                     disabled={bloqueado}
                     accessibilityRole="button"
@@ -135,7 +130,6 @@ const styles = StyleSheet.create({
     },
     image: {
         width: "100%",
-        // invariant: todas as fotos quadradas, para os cards ficarem alinhados na grade.
         aspectRatio: 1,
     },
     selos: {
@@ -180,7 +174,6 @@ const styles = StyleSheet.create({
         lineHeight: 20,
         fontWeight: "600",
         color: cores.texto,
-        // why: reserva sempre duas linhas, para preços e botões ficarem na mesma altura em toda a grade.
         minHeight: 40,
     },
     footer: {

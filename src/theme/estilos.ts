@@ -1,7 +1,6 @@
 import { StyleSheet } from "react-native";
 import { cores, espaco } from "./index";
 
-// invariant: estrutura comum das telas com faixa da marca (Home, Carrinho, Pagamento, Pedido, Histórico).
 export const estilosTela = StyleSheet.create({
     container: {
         flex: 1,

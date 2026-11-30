@@ -17,7 +17,6 @@ export default function LoginScreen() {
     function validar(): boolean {
         const novosErros: Erros = {
             email: validarEmail(email),
-            // no login não exige mínimo: só verifica se foi preenchida
             password: validarSenha(password, { minimo: false }),
         };
         setErros(novosErros);
@@ -30,7 +29,6 @@ export default function LoginScreen() {
         setLoading(true);
         try {
             await login(email.trim(), password);
-            // sucesso: o Stack.Protected redireciona sozinho para (tabs)
         } catch (error) {
             setErros({ geral: getMensagemErroApi(error) });
         } finally {

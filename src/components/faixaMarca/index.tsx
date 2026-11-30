@@ -9,9 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 type FaixaMarcaProps = {
     titulo: string;
     subtitulo?: string;
-    // why: linha acima do título (logo e sair na Home, botão de voltar nas telas internas).
     topo?: ReactNode;
-    // why: conteúdo abaixo do título dentro da faixa, como a busca da Home.
     children?: ReactNode;
 };
 
@@ -21,7 +19,6 @@ export default function FaixaMarca({ titulo, subtitulo, topo, children }: FaixaM
 
     return (
         <View style={[styles.faixa, { paddingTop: insets.top + espaco.lg }]}>
-            {/* why: abas e telas da pilha ficam montadas; sem o foco, a barra de status clara vazaria para telas de fundo claro. */}
             {focada && <StatusBar style="light" />}
             <SimboloA style={styles.simbolo} />
             <View style={larguraConteudo}>

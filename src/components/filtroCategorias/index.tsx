@@ -15,14 +15,13 @@ import {
 
 type FiltroCategoriasProps = {
     categorias: Categoria[];
-    selecionada: Categoria["id"] | null; // null = todas
+    selecionada: Categoria["id"] | null;
     onSelecionar: (id: Categoria["id"] | null) => void;
 };
 
 export default function FiltroCategorias({ categorias, selecionada, onSelecionar }: FiltroCategoriasProps) {
     const opcoes: { id: Categoria["id"] | null; nome: string }[] = [{ id: null, nome: "Todas" }, ...categorias];
 
-    // why: no navegador, arrastar com o mouse não rola a lista; as setas permitem rolar em qualquer plataforma.
     const scrollRef = useRef<ScrollViewInstance>(null);
     const [posicao, setPosicao] = useState(0);
     const [larguraVisivel, setLarguraVisivel] = useState(0);
@@ -104,7 +103,6 @@ const styles = StyleSheet.create({
     },
     lista: {
         gap: espaco.sm,
-        // why: sem esse respiro o último chip fica encostado na seta e parece cortado ao fim da rolagem.
         paddingRight: espaco.lg,
     },
     chip: {
@@ -124,7 +122,6 @@ const styles = StyleSheet.create({
         opacity: 0.7,
     },
     texto: {
-        // why: sem isso, arrastar com o mouse no navegador seleciona o texto dos chips.
         userSelect: "none",
         fontSize: fonte.pequeno,
         fontWeight: "600",

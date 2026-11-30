@@ -23,8 +23,6 @@ type TelaAuthProps = {
     rodapeHref: Href;
 };
 
-// why: abaixo dessa altura (Safari com as barras visíveis, celulares pequenos) a tela entra no modo compacto
-// para o formulário inteiro caber sem precisar rolar.
 const ALTURA_COMPACTA = 760;
 
 const MEDIDAS = {
@@ -37,11 +35,9 @@ export default function TelaAuth({ titulo, subtitulo, erroGeral, children, acao,
     const { width, height } = useWindowDimensions();
     const m = height < ALTURA_COMPACTA ? MEDIDAS.compacta : MEDIDAS.normal;
 
-    // why: o slogan acompanha a largura da tela, sem ficar minúsculo no celular nem gigante na web.
     const tamanhoSlogan = Math.min(30, Math.max(22, width * 0.065));
 
     return (
-        // why: o topo fica fora da área segura para a faixa preta passar por trás da barra de status.
         <SafeAreaView style={styles.safe} edges={["bottom", "left", "right"]}>
             <StatusBar style="light" />
             <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -123,7 +119,6 @@ export default function TelaAuth({ titulo, subtitulo, erroGeral, children, acao,
 const styles = StyleSheet.create({
     safe: {
         flex: 1,
-        // invariant: a tela inteira é preta; só o cartão do formulário é claro.
         backgroundColor: cores.primaria,
     },
     flex: {
@@ -131,7 +126,6 @@ const styles = StyleSheet.create({
     },
     container: {
         flexGrow: 1,
-        // why: em telas altas o conteúdo fica centralizado em vez de colado no topo.
         justifyContent: "center",
         paddingBottom: espaco.lg,
     },
@@ -148,7 +142,6 @@ const styles = StyleSheet.create({
     },
     largura: {
         width: "100%",
-        // why: em tablets e na web larga o formulário esticado fica difícil de ler.
         maxWidth: 420,
         alignSelf: "center",
     },
@@ -156,7 +149,6 @@ const styles = StyleSheet.create({
         fontWeight: "800",
         color: cores.primariaTexto,
         letterSpacing: -0.5,
-        // why: o slogan não pode passar por baixo do símbolo do A no canto direito.
         maxWidth: 240,
     },
     sloganDestaque: {

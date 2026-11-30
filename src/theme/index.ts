@@ -1,6 +1,3 @@
-// invariant: toda cor, espaçamento, raio e tamanho de fonte das telas vem daqui,
-// para que a identidade visual da ATTURA mude em um único lugar.
-
 export const cores = {
     fundo: "#F7F7F4",
     superficie: "#FFFFFF",
@@ -16,9 +13,7 @@ export const cores = {
     sucessoFundo: "#E6EFE9",
     erro: "#B3261E",
     neutroAtivo: "#EDEDE8",
-    // why: fim do degradê do cartão de login/cadastro; perto do branco para o efeito ficar discreto.
     cartaoDegrade: "#ECEBE4",
-    // why: textos e contornos sobre o fundo preto da marca.
     textoInverso: "rgba(255,255,255,0.68)",
     bordaInversa: "rgba(255,255,255,0.28)",
     superficieInversaAtiva: "rgba(255,255,255,0.1)",
@@ -31,7 +26,6 @@ export const espaco = {
     lg: 16,
     xl: 24,
     xxl: 32,
-    // why: margem lateral das telas; 20 fica entre lg e xl para a vitrine em 2 colunas não apertar no celular.
     tela: 20,
 } as const;
 
@@ -55,11 +49,9 @@ export const fonte = {
     titulo: 26,
 } as const;
 
-// why: 44 é o mínimo de área de toque recomendado no iOS (pt) e na web (px).
 export const TOQUE_MIN = 44;
 
 export const sombra = {
-    // why: sombra só para separar superfícies brancas do fundo claro; elevation cobre o Android.
     suave: {
         shadowColor: "#000",
         shadowOpacity: 0.06,
@@ -69,7 +61,6 @@ export const sombra = {
     },
 } as const;
 
-// why: na web larga e no tablet o conteúdo fica centralizado em vez de esticar de ponta a ponta.
 export const larguraConteudo = {
     width: "100%",
     maxWidth: 960,

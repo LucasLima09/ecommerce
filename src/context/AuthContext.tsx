@@ -25,7 +25,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const [token, setToken] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
 
-    // Restaura a sessão salva no AsyncStorage ao abrir o app.
     useEffect(() => {
         authService.getSessaoSalva().then((sessao) => {
             setUsuario(sessao?.usuario ?? null);
@@ -34,8 +33,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
         });
     }, []);
 
-    // Quando a API recusa o token (401), o apiClient apaga a sessão e avisa aqui;
-    // zerar o usuário faz o Stack.Protected levar para a tela de login.
     useEffect(() => {
         definirAoExpirarSessao(() => {
             setUsuario(null);
@@ -50,7 +47,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
         setToken(sessao.token);
     }
 
-    // why: o cadastro não devolve token, então entra logo em seguida para o usuário já cair no app.
     async function cadastrar(novoUsuario: NovoUsuario) {
         await authService.cadastro(novoUsuario);
         await login(novoUsuario.email, novoUsuario.senha);

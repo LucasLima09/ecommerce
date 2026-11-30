@@ -6,14 +6,12 @@ import { Pressable, StyleSheet } from "react-native";
 type BotaoIconeProps = {
     icone: ComponentProps<typeof Ionicons>["name"];
     onPress: () => void;
-    descricao: string; // lida pelo leitor de tela
+    descricao: string;
     cor?: string;
     tamanho?: number;
     comFundo?: boolean;
-    // why: sobre a faixa preta da marca o fundo do botão precisa ser translúcido e o ícone branco.
     inverso?: boolean;
     disabled?: boolean;
-    // why: ícones pequenos sem fundo precisam de folga maior para a área de toque chegar a 44.
     folga?: number;
 };
 

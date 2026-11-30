@@ -15,7 +15,6 @@ import Animated from "react-native-reanimated";
 export default function CarrinhoScreen() {
     const { carrinho, loading, erro, atualizando, recarregar, alterarQuantidade, remover } = useCarrinho();
 
-    // why: as ações rejeitam com a mensagem da API (ex.: estoque insuficiente), que precisa aparecer para o usuário.
     async function tentar(acao: () => Promise<void>) {
         try {
             await acao();
@@ -42,7 +41,6 @@ export default function CarrinhoScreen() {
                         acao="Explorar produtos"
                         onAcao={() => router.navigate("/")}
                     />
-                    {/* invariant: o botão de finalizar continua visível, mas desativado, enquanto o carrinho está vazio. */}
                     <BarraInferior>
                         <Botao title="Finalizar compra" onPress={() => {}} disabled />
                     </BarraInferior>

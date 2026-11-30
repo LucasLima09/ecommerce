@@ -2,7 +2,6 @@ import { cores, espaco, larguraConteudo, raio, sombra } from "@/theme";
 import { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
-// invariant: a barra fica no fluxo do layout, abaixo da lista, então nunca cobre o último item.
 export default function BarraInferior({ children }: { children: ReactNode }) {
     return (
         <View style={styles.superficie}>

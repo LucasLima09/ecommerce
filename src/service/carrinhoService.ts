@@ -2,8 +2,6 @@ import apiClient from "@/api/apiClient";
 import { AdicionarItemCarrinho, AtualizarItemCarrinho, Carrinho } from "@/types/carrinho";
 import { Produto } from "@/types/produto";
 
-// invariant: a API identifica o usuário pelo token do apiClient, então nenhuma rota leva usuarioId.
-
 export async function getCarrinho(): Promise<Carrinho> {
     const { data } = await apiClient.get<Carrinho>("/carrinho");
     return data;

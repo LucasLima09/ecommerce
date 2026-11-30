@@ -1,25 +1,24 @@
 import BotaoIcone from "@/components/botaoIcone";
 import CampoBusca from "@/components/campoBusca";
-import FiltroCategorias from "@/components/filtroCategorias";
-import { getCategorias } from "@/service/categoriasService";
-import { Erro, EstadoVazio } from "@/components/estadoTela";
 import EsqueletoGrade from "@/components/esqueletoProduto";
+import { Erro, EstadoVazio } from "@/components/estadoTela";
+import FaixaMarca from "@/components/faixaMarca";
+import FiltroCategorias from "@/components/filtroCategorias";
+import { LogoBranco } from "@/components/marca";
 import ProdutoCard from "@/components/produtoCard";
-import { getProdutos } from "@/service/produtosService";
-import { Categoria, Produto } from "@/types/produto";
-import { useEffect, useState } from "react";
-import { useCarrinho } from "@/context/CarrinhoContext";
 import { useAuth } from "@/context/AuthContext";
+import { useCarrinho } from "@/context/CarrinhoContext";
+import { getCategorias } from "@/service/categoriasService";
+import { getProdutos } from "@/service/produtosService";
+import { cores, espaco, fonte, larguraConteudo } from "@/theme";
 import { estilosTela } from "@/theme/estilos";
+import { Categoria, Produto } from "@/types/produto";
 import { entradaItem } from "@/utils/animacoes";
 import { router } from "expo-router";
-import FaixaMarca from "@/components/faixaMarca";
-import { LogoBranco } from "@/components/marca";
-import { cores, espaco, fonte, larguraConteudo } from "@/theme";
+import { useEffect, useState } from "react";
 import { Alert, FlatList, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Animated from "react-native-reanimated";
 
-// why: no celular a vitrine usa 2 colunas; tablet e web larga ganham mais colunas sem esticar as fotos.
 function colunasPara(largura: number) {
     if (largura >= 1000) return 4;
     if (largura >= 700) return 3;
@@ -31,7 +30,6 @@ export default function Home() {
     const [produtos, setProdutos] = useState<Produto[]>([]);
     const [loading, setLoading] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
-    // incrementar dispara uma nova busca (botão "Tentar novamente")
     const [tentativa, setTentativa] = useState(0);
     const { adicionar } = useCarrinho();
     const { logout } = useAuth();
@@ -40,19 +38,17 @@ export default function Home() {
     const [categorias, setCategorias] = useState<Categoria[]>([]);
     const [categoria, setCategoria] = useState<Categoria["id"] | null>(null);
 
-    // why: se as categorias falharem, a Home continua funcionando só sem os filtros.
     useEffect(() => {
         getCategorias().then(setCategorias).catch(() => setCategorias([]));
     }, []);
 
-    // why: sem esse atraso, cada letra digitada faria uma chamada à API.
     useEffect(() => {
         const timer = setTimeout(() => setBusca(textoBusca.trim()), 400);
         return () => clearTimeout(timer);
     }, [textoBusca]);
 
     useEffect(() => {
-        let ativo = true; // evita setState se a tela sair antes da resposta chegar
+        let ativo = true;
 
         async function carregar() {
             setLoading(true);
@@ -73,7 +69,6 @@ export default function Home() {
         };
     }, [busca, categoria, tentativa]);
 
-    // why: o sucesso aparece no próprio botão do card ("Adicionado"); só o erro precisa de alerta.
     async function adicionarAoCarrinho(produto: Produto): Promise<boolean> {
         try {
             await adicionar(produto.id);
@@ -143,7 +138,6 @@ export default function Home() {
                 <Erro mensagem={erro} onTentarNovamente={tentarNovamente} />
             ) : (
             <FlatList
-                // why: o FlatList não aceita trocar numColumns em tempo real; a key nova recria a lista.
                 key={`colunas-${colunas}`}
                 numColumns={colunas}
                 data={produtos}
@@ -222,7 +216,6 @@ const styles = StyleSheet.create({
         color: cores.textoSecundario,
     },
     celula: {
-        // why: o maxWidth por coluna (inline) impede que a última linha incompleta estique os cards.
         flex: 1,
     },
 });

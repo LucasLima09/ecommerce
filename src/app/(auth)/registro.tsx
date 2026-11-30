@@ -27,7 +27,6 @@ export default function RegisterScreen() {
         return !novosErros.nome && !novosErros.email && !novosErros.password && !novosErros.confirmPassword;
     }
 
-    // limpa o erro do campo editado (e o erro geral) enquanto o usuário digita
     function limparErro(campo: keyof Erros) {
         setErros((e) => ({ ...e, [campo]: undefined, geral: undefined }));
     }
@@ -38,7 +37,6 @@ export default function RegisterScreen() {
         setLoading(true);
         try {
             await cadastrar({ nome: nome.trim(), email: email.trim(), senha: password });
-            // sucesso: o cadastrar já faz login e o Stack.Protected redireciona
         } catch (error) {
             setErros({ geral: getMensagemErroApi(error) });
         } finally {

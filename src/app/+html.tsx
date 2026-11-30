@@ -1,8 +1,6 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html";
 import type { ReactNode } from "react";
 
-// why: o preenchimento automático do Safari/Chrome pinta o campo de amarelo/azul e troca a cor do texto;
-// o box-shadow interno mantém o fundo e o texto escuro dos campos do app (branco).
 const cssAutofill = `
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -21,13 +19,11 @@ input:-webkit-autofill::first-line {
   font-size: 16px;
   font-family: inherit;
 }
-/* why: o foco já é mostrado pela borda escura do campo inteiro; o contorno padrão do navegador desenharia um segundo retângulo dentro dele. */
 input:focus, input:focus-visible { outline: none; }
 body { background-color: #F7F7F4; }
 `;
 
 export default function Root({ children }: { children: ReactNode }) {
-    // invariant: headNodes e bodyNodes precisam ser renderizados; sem bodyNodes a página não hidrata.
     const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } = useServerDocumentContext();
 
     return (

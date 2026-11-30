@@ -5,7 +5,7 @@ import { formatarPreco } from "@/utils/formatarPreco";
 import { StyleSheet, Text, View } from "react-native";
 
 type ResumoCarrinhoProps = {
-    total: number; // em centavos
+    total: number;
     quantidadeItens?: number;
     tituloBotao: string;
     onConfirmar: () => void;

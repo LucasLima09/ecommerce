@@ -1,16 +1,14 @@
 export type Usuario = {
-    id: number; // ex.: 7
+    id: number;
     nome: string;
-    email: string; // sempre em minúsculas
+    email: string;
 };
 
-// Resposta de POST /login
 export type Sessao = {
     token: string;
     usuario: Usuario;
 };
 
-// Body de POST /usuarios
 export type NovoUsuario = {
     nome: string;
     email: string;

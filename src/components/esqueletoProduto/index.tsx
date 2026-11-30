@@ -8,7 +8,6 @@ type EsqueletoGradeProps = {
     linhas?: number;
 };
 
-// why: enquanto os produtos carregam, a grade cinza no mesmo formato evita o "pulo" de layout quando os cards chegam.
 export default function EsqueletoGrade({ colunas, linhas = 3 }: EsqueletoGradeProps) {
     const opacidade = useSharedValue(1);
 

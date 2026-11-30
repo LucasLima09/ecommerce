@@ -17,11 +17,9 @@ type CarrinhoContextType = {
     carrinho: Carrinho | null;
     quantidadeTotal: number;
     loading: boolean;
-    // why: sem esse bloqueio, toques rápidos em +/− enviam quantidades calculadas sobre um carrinho desatualizado
     atualizando: boolean;
     erro: string | null;
     recarregar: () => Promise<void>;
-    // invariant: as ações abaixo rejeitam com Error cuja message é o texto da API (ex.: estoque insuficiente).
     adicionar: (produtoId: Produto["id"], quantidade?: number) => Promise<void>;
     alterarQuantidade: (produtoId: Produto["id"], quantidade: number) => Promise<void>;
     remover: (produtoId: Produto["id"]) => Promise<void>;
@@ -39,10 +37,8 @@ export function useCarrinho() {
 export function CarrinhoProvider({ children }: PropsWithChildren) {
     const { usuario } = useAuth();
     const { registrarCompra } = useHistorico();
-    // invariant: o id do usuário logado identifica de qual conta é o carrinho guardado no estado.
     const usuarioId = usuario?.id ?? null;
 
-    // invariant: o estado guarda de qual usuarioId ele é; se a conta muda, o carrinho anterior é ignorado na leitura.
     const [estado, setEstado] = useState<{ usuarioId: number; carrinho: Carrinho | null; erro: string | null } | null>(null);
     const [recarregando, setRecarregando] = useState(false);
     const [atualizando, setAtualizando] = useState(false);
@@ -62,7 +58,6 @@ export function CarrinhoProvider({ children }: PropsWithChildren) {
 
     useEffect(() => {
         if (!usuarioId) return;
-        // hazard: sem essa flag, a resposta de uma conta anterior pode chegar depois e sobrescrever o carrinho atual.
         let ativo = true;
         buscar(usuarioId).then((resultado) => {
             if (ativo) setEstado(resultado);
@@ -79,7 +74,6 @@ export function CarrinhoProvider({ children }: PropsWithChildren) {
         setRecarregando(false);
     }
 
-    // why: as rotas que alteram o carrinho já devolvem o carrinho completo, então não é preciso um GET extra.
     async function executar(acao: () => Promise<Carrinho>, mensagemPadrao: string) {
         if (!usuarioId) throw new Error("Faça login para usar o carrinho.");
         setAtualizando(true);
@@ -104,7 +98,6 @@ export function CarrinhoProvider({ children }: PropsWithChildren) {
     }
 
     function alterarQuantidade(produtoId: Produto["id"], quantidade: number) {
-        // why: a API só aceita quantidade >= 1 no PUT; diminuir a partir de 1 remove o item.
         if (quantidade < 1) return remover(produtoId);
         return executar(
             () => editarItemCarrinho(produtoId, { quantidade }),
@@ -118,7 +111,6 @@ export function CarrinhoProvider({ children }: PropsWithChildren) {
         try {
             const compra = await finalizarCompra({ formaPagamento });
             registrarCompra(compra);
-            // why: a API esvazia o carrinho ao registrar a compra; sem isso o badge e a tela do carrinho mostrariam os itens antigos.
             setEstado({ usuarioId, carrinho: { usuarioId, itens: [], quantidadeTotal: 0, total: 0 }, erro: null });
             return compra;
         } catch (e) {

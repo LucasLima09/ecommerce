@@ -7,7 +7,6 @@ import { ColorValue, StyleSheet } from "react-native";
 
 type NomeIcone = ComponentProps<typeof Ionicons>["name"];
 
-// why: a aba ativa troca o ícone vazado pelo preenchido, para não depender só da cor para indicar o estado.
 const icone = (ativo: NomeIcone, inativo: NomeIcone) =>
     function TabIcone({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) {
         return <Ionicons name={focused ? ativo : inativo} color={color as string} size={size} />;
@@ -38,7 +37,6 @@ const TabsLayout = () => {
                 name="carrinho"
                 options={{
                     title: "Carrinho",
-                    // why: requisito de mostrar em lugar fixo quantos itens há no carrinho
                     tabBarBadge: quantidadeTotal > 0 ? quantidadeTotal : undefined,
                     tabBarIcon: icone("bag", "bag-outline"),
                 }}
@@ -59,7 +57,6 @@ const styles = StyleSheet.create({
         backgroundColor: cores.superficie,
         borderTopWidth: 1,
         borderTopColor: cores.borda,
-        // why: a sombra fica com a BarraInferior do carrinho, logo acima; aqui ela empilharia duas sombras.
         elevation: 0,
         shadowOpacity: 0,
     },

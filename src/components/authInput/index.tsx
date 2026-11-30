@@ -76,7 +76,6 @@ const styles = StyleSheet.create({
         paddingLeft: espaco.lg,
         paddingRight: espaco.xs,
         height: 48,
-        // why: o preenchimento automático da web pode alargar o input e cobrir a borda direita do campo.
         overflow: "hidden",
     },
     fieldFocused: {
@@ -88,7 +87,6 @@ const styles = StyleSheet.create({
     },
     input: {
         flex: 1,
-        // why: sem minWidth 0 o campo cresce com e-mails longos na web em vez de rolar o texto.
         minWidth: 0,
         fontSize: fonte.corpo,
         color: cores.texto,

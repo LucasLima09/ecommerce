@@ -23,11 +23,9 @@ export default function ProdutoScreen() {
     const [produto, setProduto] = useState<Produto | null>(null);
     const [categorias, setCategorias] = useState<Categoria[]>([]);
     const [erro, setErro] = useState<string | null>(null);
-    // why: incrementar dispara uma nova busca pelo botão "Tentar novamente"
     const [tentativa, setTentativa] = useState(0);
 
     useEffect(() => {
-        // hazard: sem essa flag, a resposta chega depois da tela fechar e chama setState em tela desmontada.
         let ativo = true;
         async function carregar() {
             setErro(null);
@@ -44,7 +42,6 @@ export default function ProdutoScreen() {
         };
     }, [id, tentativa]);
 
-    // why: o produto só traz o id da categoria ("eletronicos"); se a lista falhar, a tela mostra o id mesmo.
     useEffect(() => {
         getCategorias().then(setCategorias).catch(() => setCategorias([]));
     }, []);
@@ -54,7 +51,6 @@ export default function ProdutoScreen() {
             await adicionar(item.id);
             Alert.alert("Carrinho", `${item.nome} foi adicionado ao carrinho.`);
         } catch (e) {
-            // why: a API explica o motivo da recusa (ex.: estoque insuficiente).
             Alert.alert("Não foi possível adicionar", (e as Error).message);
         }
     }
@@ -133,7 +129,6 @@ const styles = StyleSheet.create({
         gap: espaco.md,
     },
     imagemBox: {
-        // why: na web larga a foto quadrada ficaria enorme; 480 mantém ela grande sem tomar a tela toda.
         width: "100%",
         maxWidth: 480,
         alignSelf: "center",
